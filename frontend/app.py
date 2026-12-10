@@ -99,9 +99,6 @@ with controls:
         if upload is not None and st.button("Use selected sample", width="stretch"):
             st.session_state["upload_version"] = st.session_state.get("upload_version", 0) + 1
             st.rerun()
-        st.download_button("Download sample images · ZIP", sample_pack(), "surfaceguard-samples.zip",
-                           "application/zip", width="stretch", on_click="ignore")
-        st.caption("Samples are synthetic. Uploads are fitted to 800 × 128 pixels automatically.")
 
 is_sample = upload is None
 name = SAMPLES[sample] if is_sample else upload.name
@@ -120,9 +117,9 @@ except (UnidentifiedImageError, Image.DecompressionBombError, OSError, ValueErro
 
 with controls:
     with st.container(key="details"):
-        st.subheader("Inspection")
-        st.text(f"{sample} · Synthetic sample" if is_sample else name)
-        st.caption(f"{dimensions[0]:,} × {dimensions[1]:,} px source · 800 × 128 px model input")
+        if not is_sample:
+            st.text(name)
+            st.caption(f"{dimensions[0]:,} × {dimensions[1]:,} px source · 800 × 128 px model input")
         if dimensions != SIZE[::-1]:
             st.caption("The model was trained on wide strips. Other aspect ratios are fitted with edge padding and may be less reliable.")
         if st.button("Inspect sample" if is_sample else "Inspect image", type="primary", width="stretch"):
@@ -162,6 +159,8 @@ with controls:
             st.download_button("Download masks · CSV", buffer.getvalue(), "surfaceguard-masks.csv",
                                "text/csv", width="stretch", on_click="ignore")
             st.caption("Pixel counts and CSV masks use the 800 × 128 model grid.")
+        st.download_button("Download sample images · ZIP", sample_pack(), "surfaceguard-samples.zip",
+                           "application/zip", width="stretch", on_click="ignore")
 
 with canvas:
     with st.container(key="stage"):
