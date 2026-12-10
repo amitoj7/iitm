@@ -1,0 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu; sys_platform == "linux"
+torchvision==0.23.0+cpu; sys_platform == "linux"
+torch==2.8.0; sys_platform != "linux"
+torchvision==0.23.0; sys_platform != "linux"
+segmentation-models-pytorch==0.5.0
+timm==1.0.30
+opencv-python-headless==4.11.0.86
+numpy==2.0.2
+Pillow==11.3.0
+streamlit==1.50.0
