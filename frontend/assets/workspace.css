@@ -52,6 +52,10 @@
 .st-key-stage [data-testid="stImage"] {
   background: #222321;
   border: 1px solid #343530;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
   padding: clamp(.6rem, 2.2vw, 1.45rem);
 }
 .st-key-stage [data-testid="stImage"] img {
@@ -59,12 +63,19 @@
   max-height: min(55vh, 630px);
   object-fit: contain;
   width: 100%;
+  max-width: 100%;
 }
 .st-key-stage [data-testid="stImageCaption"] { color: #eee; }
 .st-key-stage [data-testid="stImage"] {
   min-height: clamp(150px, 23vw, 280px);
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+}
+.st-key-stage [data-testid="stImage"] > * {
+  min-width: 0;
+  max-width: 100%;
 }
 .st-key-intake [role="radiogroup"] { gap: .25rem .8rem; }
 .st-key-intake [role="radiogroup"] label { font-size: .83rem; }
