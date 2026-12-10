@@ -15,9 +15,8 @@ LABELS = [f"Defect {label[-1].upper()}" for label in CLASSES]
 FORMATS = {"JPEG", "PNG", "WEBP", "BMP", "TIFF"}
 SAMPLES = {
     "Scratch": "scratch.png",
-    "Spots": "spots.png",
-    "Band": "band.png",
-    "Clean": "clean.png",
+    "Edge scratch": "edge-scratch.png",
+    "Crossed scratches": "crossed-scratches.png",
 }
 
 
